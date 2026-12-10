@@ -47,6 +47,9 @@ def _load_case(args):
         except SpecError as exc:
             log("case.json unreadable: %s" % exc)
             return path, {}
+    if getattr(args, "require_case", False):
+        raise SpecError("case.json not found (looked for /input/case.json, input/case.json "
+                        "and case.json); pass --case PATH")
     return path, None
 
 
@@ -189,7 +192,16 @@ def cmd_validate(args):
 
 def cmd_all(args):
     spec_path = args.spec
-    case_path, case = _load_case(args)
+    case_path = _case_path(args)
+    case = None
+    if case_path and os.path.exists(case_path):
+        try:
+            case = read_json(case_path)
+        except SpecError as exc:
+            log("case.json unreadable: %s" % exc)
+    if not spec_path and not case_path:
+        raise SpecError("case.json not found (looked for /input/case.json, input/case.json "
+                        "and case.json); pass --case PATH or --spec PATH")
 
     if not spec_path:
         inv, sources, notes = intake.inventory(case_path, case)
@@ -283,12 +295,12 @@ def main(argv=None):
         p.add_argument("--out", required=out_required, help="output directory")
         p.add_argument("--name", default="figure", help="output basename (default figure)")
 
-    p = sub.add_parser("ingest"); common(p); p.set_defaults(func=cmd_ingest)
+    p = sub.add_parser("ingest"); common(p); p.set_defaults(func=cmd_ingest, require_case=True)
     p = sub.add_parser("init-spec")
     p.add_argument("--case", help="path to case.json (default: /input/case.json)")
     p.add_argument("--out", required=True, help="spec JSON path to write")
     p.add_argument("--name", default="figure")
-    p.set_defaults(func=cmd_init_spec)
+    p.set_defaults(func=cmd_init_spec, require_case=True)
     p = sub.add_parser("plan"); p.add_argument("--spec", required=True); p.set_defaults(func=cmd_plan)
     p = sub.add_parser("render"); common(p)
     p.add_argument("--spec", required=True)

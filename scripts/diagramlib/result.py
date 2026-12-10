@@ -24,7 +24,18 @@ def _contract(case):
             raw = case[key]
             if isinstance(raw, dict):
                 return {as_str(k): as_str(v) for k, v in raw.items()}
-            return {as_str(k): "" for k in as_list(raw)}
+            out = {}
+            for item in as_list(raw):
+                if isinstance(item, dict):
+                    name = as_str(item.get("name") or item.get("id") or item.get("file")
+                                  or item.get("path") or item.get("kind"))
+                    desc = as_str(item.get("description") or item.get("format")
+                                  or item.get("type") or "")
+                    if name:
+                        out[name] = desc
+                else:
+                    out[as_str(item)] = ""
+            return out
     return {}
 
 

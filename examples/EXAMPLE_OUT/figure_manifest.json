@@ -67,8 +67,8 @@
       224.6
     ],
     "text_sample": "原料罐T-101\n体积: 5 L\n进料泵P-101\n流量: 2.0 mL/min\n预热器E-101\n出口温度: 180 °C\n固定床反应器R-101\n温度: 320 °C\n压力: 3.0 MPa\n装填量: 2.0 g\n冷凝器E-102\n出口",
-    "bytes": 58558,
-    "sha256": "02684c25d1c8ee0df64c39024c30a601d11b113a8c5c59df05ff502c9aa5a210",
+    "bytes": 58559,
+    "sha256": "2336b73d0cf51cc3d2ffa878330455fa6795b99c76c5b1e3932c9874f4627efb",
     "roundtrip": {
       "checked": 20,
       "hit": 20,

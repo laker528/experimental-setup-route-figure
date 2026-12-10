@@ -1,0 +1,49 @@
+{
+  "diagram_type": "apparatus",
+  "found": {
+    "entities": 7,
+    "connections": 6,
+    "steps": 8,
+    "stages": 3
+  },
+  "gaps": [],
+  "notes": [],
+  "candidate_connections": [
+    {
+      "sentence": "\"apparatus_note\": \"装置由原料罐 T-101、进料泵 P-101、预热器 E-101、固定床反应器 R-101、冷凝器 E-102、气液分离器 V-101 与尾气吸收瓶 V-102 组成。",
+      "source": "T101",
+      "target": "P101",
+      "verb": "进料"
+    },
+    {
+      "sentence": "\"apparatus_note\": \"装置由原料罐 T-101、进料泵 P-101、预热器 E-101、固定床反应器 R-101、冷凝器 E-102、气液分离器 V-101 与尾气吸收瓶 V-102 组成。",
+      "source": "P101",
+      "target": "E101",
+      "verb": "进料"
+    },
+    {
+      "sentence": "\"apparatus_note\": \"装置由原料罐 T-101、进料泵 P-101、预热器 E-101、固定床反应器 R-101、冷凝器 E-102、气液分离器 V-101 与尾气吸收瓶 V-102 组成。",
+      "source": "E101",
+      "target": "R101",
+      "verb": "进料"
+    },
+    {
+      "sentence": "\"apparatus_note\": \"装置由原料罐 T-101、进料泵 P-101、预热器 E-101、固定床反应器 R-101、冷凝器 E-102、气液分离器 V-101 与尾气吸收瓶 V-102 组成。",
+      "source": "R101",
+      "target": "E102",
+      "verb": "进料"
+    },
+    {
+      "sentence": "\"apparatus_note\": \"装置由原料罐 T-101、进料泵 P-101、预热器 E-101、固定床反应器 R-101、冷凝器 E-102、气液分离器 V-101 与尾气吸收瓶 V-102 组成。",
+      "source": "E102",
+      "target": "V101",
+      "verb": "进料"
+    },
+    {
+      "sentence": "\"apparatus_note\": \"装置由原料罐 T-101、进料泵 P-101、预热器 E-101、固定床反应器 R-101、冷凝器 E-102、气液分离器 V-101 与尾气吸收瓶 V-102 组成。",
+      "source": "V101",
+      "target": "V102",
+      "verb": "进料"
+    }
+  ]
+}

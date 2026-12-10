@@ -141,8 +141,46 @@ def draft(case, inv, sources):
     for i, s in enumerate(steps, start=1):
         s["order"] = i
 
-    # ---- entities (group occurrences by equipment code, else by name)
+    # ---- entities (structured unit list first, then occurrences grouped by code)
     occ = []
+    structured_units = None
+    if isinstance(case, dict):
+        for key in ("units", "equipment", "devices", "components", "apparatus"):
+            if isinstance(case.get(key), list) and case[key]:
+                structured_units = (key, case[key])
+                break
+    if structured_units:
+        key, rows = structured_units
+        ev = _case_evidence(sources, key)
+        for i, raw in enumerate(rows):
+            if not isinstance(raw, dict):
+                name = as_str(raw)
+                code = ""
+            else:
+                code = as_str(raw.get("code") or raw.get("tag") or raw.get("id") or "")
+                name = as_str(raw.get("name") or raw.get("label") or raw.get("unit")
+                              or raw.get("type") or code)
+            base = next((u for u in sorted(_UNITS, key=len, reverse=True) if name.endswith(u)), "")
+            if not code and not name:
+                continue
+            label = ("%s %s" % (code, name)).strip()
+            shape = _SHAPE.get(base, "box")
+            kind = "instrument" if base in ("流量计", "热电偶", "压力表", "传感器") else "unit"
+            params = []
+            if isinstance(raw, dict):
+                for pk, pv in raw.items():
+                    if pk in ("code", "tag", "id", "name", "label", "unit", "type"):
+                        continue
+                    if isinstance(pv, (int, float)):
+                        unit, pname = _split_unit_key(pk)
+                        params.append({"name": pname, "value": as_str(pv),
+                                       "unit": unit,
+                                       "text": ("%s %s" % (as_str(pv), unit)).strip(),
+                                       "evidence": [ev]})
+            occ.append({"code": code, "name": name or code, "base": base, "key": ev,
+                        "pos": i, "label": label, "shape": shape, "kind": kind,
+                        "params": params, "structured": True})
+
     for key, src, text in corpus:
         for m in _UNIT_RE.finditer(text):
             raw = m.group(1)
@@ -155,21 +193,30 @@ def draft(case, inv, sources):
             tail = text[m.end():m.end() + 8]
             code_m = re.match(r"\s*(?:[（(]?\s*([A-Z]{1,3}\s*[-–]?\s*\d{1,3})\s*[)）]?)", tail)
             code = code_m.group(1).replace(" ", "") if code_m else ""
-            occ.append((code, name, base, key, m.start()))
+            occ.append({"code": code, "name": name, "base": base, "key": key, "pos": m.start()})
 
     groups = {}
     order = []
-    for code, name, base, key, pos in occ:
+    for item in occ:
+        code, name = item["code"], item["name"]
         gkey = code or ("name:" + name)
+        if code and code in groups:
+            gkey = code
         if gkey not in groups:
-            groups[gkey] = {"code": code, "name": name, "base": base, "evidence": [], "pos": pos}
+            groups[gkey] = {"code": code, "name": name, "base": item["base"],
+                            "evidence": [], "params": item.get("params") or [],
+                            "structured": item.get("structured", False),
+                            "label": item.get("label"), "shape": item.get("shape"),
+                            "kind": item.get("kind")}
             order.append(gkey)
-        else:
-            if len(name) > len(groups[gkey]["name"]):
-                groups[gkey]["name"] = name
-                groups[gkey]["base"] = base
-        if key not in groups[gkey]["evidence"]:
-            groups[gkey]["evidence"].append(key)
+        g = groups[gkey]
+        if len(name) > len(g["name"]) and not g.get("structured"):
+            g["name"] = name
+            g["base"] = item["base"]
+        if item.get("params"):
+            g["params"] = item["params"]
+        if item["key"] not in g["evidence"]:
+            g["evidence"].append(item["key"])
 
     # a bare-name group merges into the coded group with the same base name
     coded_bases = {groups[k]["base"]: k for k in groups if groups[k]["code"]}
@@ -188,12 +235,15 @@ def draft(case, inv, sources):
             continue
         g = groups[gkey]
         name, code, base = g["name"], g["code"], g["base"]
-        label = (code + " " + name) if code else name
-        shape = _SHAPE.get(base, "box")
-        kind = "instrument" if base in ("流量计", "热电偶", "压力表", "传感器", "表", "计") else "unit"
+        label = g.get("label") or ((code + " " + name) if code else name)
+        shape = g.get("shape") or _SHAPE.get(base, "box")
+        kind = g.get("kind") or ("instrument" if base in ("流量计", "热电偶", "压力表", "传感器", "表", "计") else "unit")
         eid = _eid(code or name, len(entities) + 1)
-        entities.append({"id": eid, "label": label, "kind": kind, "shape": shape,
-                         "code": code, "evidence": g["evidence"]})
+        ent = {"id": eid, "label": label, "kind": kind, "shape": shape,
+               "code": code, "evidence": g["evidence"]}
+        if g.get("params"):
+            ent["params"] = g["params"]
+        entities.append(ent)
     entities = entities[:40]
     by_label = {e["label"]: e for e in entities}
     by_id = {e["id"]: e for e in entities}
@@ -394,6 +444,26 @@ def _case_evidence(sources, key):
         if as_str(src.get("ref", "")).endswith("case.json:%s" % key) or key in as_str(src.get("ref")):
             return sk
     return next(iter(sources), "S1")
+
+
+_UNIT_SUFFIX = {
+    "L": "L", "mL": "mL", "g": "g", "kg": "kg", "C": "°C", "K": "K", "MPa": "MPa",
+    "kPa": "kPa", "bar": "bar", "h": "h", "min": "min", "s": "s", "mL_min": "mL/min",
+    "rpm": "rpm", "pct": "%", "V": "V", "W": "W", "kW": "kW", "m2_g": "m²/g",
+}
+
+
+def _unit_of(suffix):
+    return _UNIT_SUFFIX.get(suffix, suffix.replace("_", " "))
+
+
+def _split_unit_key(key):
+    """`flow_mL_min` -> ("mL/min", "flow"); unknown suffixes stay in the name."""
+    for token in sorted(_UNIT_SUFFIX, key=len, reverse=True):
+        tail = "_" + token
+        if key.endswith(tail):
+            return _UNIT_SUFFIX[token], key[:-len(tail)]
+    return "", key
 
 
 def _guess_title(text):

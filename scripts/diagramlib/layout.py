@@ -148,7 +148,7 @@ _NORMALS = {"left": (-1, 0), "right": (1, 0), "top": (0, -1), "bottom": (0, 1)}
 
 # ------------------------------------------------------------------ routing
 
-def route_edge(src_pt, src_side, dst_pt, dst_side, obstacles, channel="auto"):
+def route_edge(src_pt, src_side, dst_pt, dst_side, obstacles, channel="auto", offset=0.0):
     """Orthogonal path from a source port to a target port.
 
     The direct route is a Z between the two stub ends.  When that route is
@@ -198,13 +198,13 @@ def route_edge(src_pt, src_side, dst_pt, dst_side, obstacles, channel="auto"):
     ys = [p[1] for p in (src_pt, dst_pt)]
     probes = []
     if ns[1] != 0 or nt[1] != 0:
-        left = min([r[0] for r in obstacles] + xs) - 34
-        right = max([r[0] + r[2] for r in obstacles] + xs) + 34
+        left = min([r[0] for r in obstacles] + xs) - 34 - offset
+        right = max([r[0] + r[2] for r in obstacles] + xs) + 34 + offset
         probes.extend([("L", [(s1[1]), (t1[1])], left), ("R", [s1[1], t1[1]], right)])
     if ns[0] != 0 or nt[0] != 0:
-        top = min([r[1] for r in obstacles] + ys) - 34
-        bottom = max([r[1] + r[3] for r in obstacles] + ys) + 34
-        probes.extend([("T", [s1[0], t1[0]], top), ("B", [s1[0], t1[0]], bottom)])
+        top = min([r[1] for r in obstacles] + ys) - 34 - offset
+        bottom = max([r[1] + r[3] for r in obstacles] + ys) + 34 + offset
+        probes.extend([("B", [s1[0], t1[0]], bottom), ("T", [s1[0], t1[0]], top)])
 
     best, best_hits = None, None
     for kind, _, chan in probes:
@@ -385,17 +385,39 @@ def _shift_all(lay, dy, dx=0.0):
 def _layout_graph(spec, canvas, kind):
     ents = spec["entities"]
     idx = {e["id"]: e for e in ents}
-    material = [c for c in spec["connections"]
-                if c["medium"] not in ("signal",) and c["source"] in idx and c["target"] in idx]
-    signal = [c for c in spec["connections"]
-              if c["medium"] == "signal" and c["source"] in idx and c["target"] in idx]
+    all_edges = [c for c in spec["connections"] if c["source"] in idx and c["target"] in idx]
+    material = [c for c in all_edges if c["medium"] != "signal"]
+    if not material:
+        # a pure control/mechanism graph: layering must follow the only edges it has
+        material = list(all_edges)
+    signal = [c for c in all_edges if c["medium"] == "signal" and c not in material]
 
-    # longest-path layering over material edges; cycles fall back to document order
+    # longest-path layering over the acyclic part; edges that close a cycle are
+    # feedback edges and are routed around instead of inflating the layers
+    adj = {}
+    for c in material:
+        adj.setdefault(c["source"], []).append(c["target"])
+    state, back = {}, set()
+
+    def dfs(u):
+        state[u] = 1
+        for v in adj.get(u, []):
+            if state.get(v) == 1:
+                back.add((u, v))
+            elif state.get(v, 0) == 0:
+                dfs(v)
+        state[u] = 2
+
+    for node in list(adj):
+        if state.get(node, 0) == 0:
+            dfs(node)
+    acyclic = [c for c in material if (c["source"], c["target"]) not in back]
+
     layer = {e["id"]: 0 for e in ents}
     order = {e["id"]: i for i, e in enumerate(ents)}
     for _ in range(len(ents) + 1):
         changed = False
-        for c in material:
+        for c in acyclic:
             want = layer[c["source"]] + 1
             if want > layer[c["target"]] and want <= len(ents):
                 layer[c["target"]] = want
@@ -463,7 +485,7 @@ def _layout_graph(spec, canvas, kind):
                 n["ports"] = _port_points(n["box"], ent)
 
     return {"nodes": nodes, "boxes": boxes, "bands": [], "edges": [], "kind": kind,
-            "layers": layer, "signal_edges": [c["id"] for c in signal]}
+            "feedback": back, "signal_edges": [c["id"] for c in signal]}
 
 
 # ---- process layout (numbered steps) ------------------------------------
@@ -603,6 +625,8 @@ def _place_edges(spec, canvas, lay):
     style = spec.get("style") or {}
     arrow = float(style.get("arrow_size", 11) or 11)
     edges = []
+    feedback = lay.get("feedback") or set()
+    fb_index = 0
     for c in spec["connections"] + lay.get("edges", []):
         src, dst = nodes.get(c.get("source")), nodes.get(c.get("target"))
         if not src or not dst:
@@ -626,7 +650,13 @@ def _place_edges(spec, canvas, lay):
             t_pt = dst["ports"].get(c.get("target_port") or "in",
                                     (dst["box"][0], dst["box"][1] + dst["box"][3] / 2))
 
-        pts, head_dir = route_edge(s_pt, s_side, t_pt, t_side, obstacles, channel="auto")
+        is_fb = (c.get("source"), c.get("target")) in feedback
+        offset = 0.0
+        if is_fb:
+            offset = 14.0 * fb_index
+            fb_index += 1
+        pts, head_dir = route_edge(s_pt, s_side, t_pt, t_side, obstacles,
+                                   channel="auto", offset=offset)
         head = _arrow_head(t_pt, head_dir, arrow)
         ms = specmod.medium_style(c.get("medium"))
         dash = c.get("line") if c.get("line") in ("solid", "dashed", "dotted") else None
@@ -640,6 +670,7 @@ def _place_edges(spec, canvas, lay):
             "id": c["id"], "pts": pts, "d": _round_pts(pts),
             "head": head, "head_tip": t_pt, "head_dir": head_dir,
             "medium": c.get("medium"), "color": color, "dash": dash_attr,
+            "effect": c.get("effect") or "",
             "label": label, "label_pos": label_pos, "label_anchor": label_anchor,
             "evidence": c.get("evidence") or [], "condition": c.get("condition") or "",
             "source": c.get("source"), "target": c.get("target"),

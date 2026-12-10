@@ -1,0 +1,19 @@
+﻿{
+  "case_id": "MECH-TEST",
+  "title": "信号通路示意（effect 测试）",
+  "diagram_type": "flow",
+  "canvas": {"width_px": 1400, "dpi": 300},
+  "sources": {"S1": {"kind": "paper", "ref": "Fig. 3b", "locator": "p.4"}},
+  "entities": [
+    {"id": "EGFR", "label": "EGFR", "kind": "protein", "shape": "box", "evidence": ["S1"]},
+    {"id": "RAS", "label": "RAS-GTP", "kind": "protein", "evidence": ["S1"]},
+    {"id": "ERK", "label": "ERK1/2", "kind": "protein", "evidence": ["S1"]},
+    {"id": "DUSP", "label": "DUSP6", "kind": "protein", "evidence": ["S1"]}
+  ],
+  "connections": [
+    {"id": "a1", "source": "EGFR", "target": "RAS", "medium": "signal", "verb": "activates", "effect": "activate", "evidence": ["S1"]},
+    {"id": "a2", "source": "RAS", "target": "ERK", "medium": "signal", "verb": "activates", "effect": "activate", "evidence": ["S1"]},
+    {"id": "a3", "source": "ERK", "target": "DUSP", "medium": "signal", "verb": "induces", "effect": "activate", "evidence": ["S1"]},
+    {"id": "a4", "source": "DUSP", "target": "ERK", "medium": "signal", "verb": "inhibits", "effect": "inhibit", "evidence": ["S1"]}
+  ]
+}

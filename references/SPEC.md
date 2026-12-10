@@ -62,7 +62,7 @@ missing keys take the defaults below.
 |---|---|---|
 | `id` | str | stable id; used in SVG element ids (`ent-<id>`, `lbl-<id>`) |
 | `label` | str | what is printed; wrap at `max_node_width` |
-| `kind` | `unit` \| `device` \| `instrument` \| `material` \| `stream` \| `step` \| `decision` \| `terminal` \| `note` \| `sink` | selects fill/stroke/shape defaults and the legend category `kind:<kind>` |
+| `kind` | `unit` \| `device` \| `instrument` \| `material` \| `stream` \| `step` \| `decision` \| `terminal` \| `note` \| `sink` \| `protein` \| `gene` \| `complex` \| `cell` \| `organelle` \| `metabolite` \| `process` | selects fill/stroke/shape defaults and the legend category `kind:<kind>`; scientific kinds reuse an apparatus glyph family (see `KIND_ALIAS`) |
 | `shape` | `box` `rounded` `tank` `pump` `column` `hx` `valve` `sensor` `cylinder` `flask` `furnace` `filter` `centrifuge` `diamond` `pill` `document` `none` | schematic glyph; `column` forces a tall box, `diamond` enlarges for text |
 | `params` | array | `{name, value, unit, evidence}` or a plain string; drawn under the label |
 | `ports` | array | `{id, side, medium, label, at}`; `side` ∈ left/right/top/bottom, `at` ∈ 0..1 along the side |
@@ -81,6 +81,7 @@ names a port id not declared earlier creates it on the side it needs.
 | `id` | str | element id `rel-<id>` |
 | `source` / `target` | str | entity, step or stage ids; direction is upstream → downstream |
 | `medium` | `liquid` `solution` `gas` `steam` `water` `energy` `signal` `solid` `waste` `vacuum` `sequence` `unknown` | colour + dash + legend category `medium:<medium>` |
+| `effect` | `activate` \| `inhibit` \| `bind` \| `modify` \| `transport` \| `convert` \| `unknown` | mechanism-style semantics: arrow, T-bar, dot, dashed arrow; each gains a legend entry `effect:<effect>`. Use it for regulatory edges; leave empty for pure material flow |
 | `verb` | str | the material's own verb (泵入, 通入, 采出…); kept in `result.json`, not drawn unless `label` is empty |
 | `label` | str | drawn on the pipe with a white halo (values, set-points) |
 | `condition` | str | branch condition (是/否, >10%); drawn when `label` is empty |

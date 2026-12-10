@@ -44,7 +44,7 @@ def _shape_ops(node, canvas, style, family):
     x, y, w, h = node["box"]
     shape = node["shape"]
     kind = node["kind"]
-    ks = specmod.KIND_STYLE.get(kind, specmod.KIND_STYLE["unit"])
+    ks = specmod.kind_style(kind)
     fill = ks["fill"]
     stroke = ks["stroke"]
     sw = 1.6
@@ -245,12 +245,30 @@ def draw_edge(edge, style, family, canvas):
     sw = float(style.get("line_width", 2.0) or 2.0)
     color = edge["color"]
     dash = edge.get("dash") or None
+    effect = edge.get("effect") or ""
     eid = "rel-" + edge["id"]
     ops.append(_op("path", "pipes", d=edge["d"], fill="none", stroke=color, sw=sw,
                    dash=dash, id=eid, cls="pipe", data=_data(edge.get("evidence"))))
-    ops.append(_op("poly", "arrowheads", pts=edge["head"], fill=color, stroke=color,
-                   sw=0.6, closed=True, id=eid + "-head", cls="arrowhead",
-                   data=_data(edge.get("evidence"))))
+    tip = edge["head_tip"]
+    hx, hy = edge["head_dir"]
+    norm = math.hypot(hx, hy) or 1.0
+    hx, hy = hx / norm, hy / norm
+    if effect == "inhibit":
+        # T-bar: a short segment perpendicular to the incoming direction
+        half = 8.0
+        px, py = -hy, hx
+        ops.append(_op("line", "arrowheads", x1=tip[0] - px * half, y1=tip[1] - py * half,
+                       x2=tip[0] + px * half, y2=tip[1] + py * half,
+                       stroke=color, sw=sw + 1.2, id=eid + "-head", cls="arrowhead",
+                       data=_data(edge.get("evidence"))))
+    elif effect == "bind":
+        ops.append(_op("circle", "arrowheads", cx=tip[0], cy=tip[1], r=3.2, fill=color,
+                       stroke=color, sw=0.8, id=eid + "-head", cls="arrowhead",
+                       data=_data(edge.get("evidence"))))
+    else:
+        ops.append(_op("poly", "arrowheads", pts=edge["head"], fill=color, stroke=color,
+                       sw=0.6, closed=True, id=eid + "-head", cls="arrowhead",
+                       data=_data(edge.get("evidence"))))
     label = edge.get("label") or ""
     if label:
         size = float(canvas["param_size"])
@@ -396,16 +414,28 @@ def draw_legend(spec, lay, canvas, style, family):
                                    fill=fill, stroke=stroke, sw=1.2,
                                    id="lg-" + entry["category"], cls="legend-key", data=None))
             else:
-                color = enc.get("color", "#333333")
+                color = enc.get("color", "#4a5b6b")
                 dash = enc.get("dash")
+                marker = enc.get("marker", "arrow")
                 ops.append(_op("line", "legend", x1=x, y1=y, x2=x + 40, y2=y,
                                stroke=color, sw=2.2, dash=dash,
                                id="lg-" + entry["category"], cls="legend-key", data=None))
-                ops.append(_op("poly", "legend",
-                               pts=[(x + 40, y), (x + 33, y - 4), (x + 33, y + 4)],
-                               fill=color, stroke=color, sw=0.4, closed=True,
-                               id="lg-" + entry["category"] + "-head", cls="legend-key",
-                               data=None))
+                if marker == "tbar":
+                    ops.append(_op("line", "legend", x1=x + 40, y1=y - 7, x2=x + 40, y2=y + 7,
+                                   stroke=color, sw=2.6,
+                                   id="lg-" + entry["category"] + "-head", cls="legend-key",
+                                   data=None))
+                elif marker == "line":
+                    ops.append(_op("circle", "legend", cx=x + 40, cy=y, r=3.2, fill=color,
+                                   stroke=color, sw=0.8,
+                                   id="lg-" + entry["category"] + "-head", cls="legend-key",
+                                   data=None))
+                else:
+                    ops.append(_op("poly", "legend",
+                                   pts=[(x + 40, y), (x + 33, y - 4), (x + 33, y + 4)],
+                                   fill=color, stroke=color, sw=0.4, closed=True,
+                                   id="lg-" + entry["category"] + "-head", cls="legend-key",
+                                   data=None))
             ops.append(_op("text", "legend", x=x + 48, y=y + size * 0.36, s=label,
                            size=size, fill="#333333", anchor="start", family=family,
                            id="lg-" + entry["category"] + "-label", cls="legend-label",

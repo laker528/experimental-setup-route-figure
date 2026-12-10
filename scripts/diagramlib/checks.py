@@ -164,13 +164,15 @@ def semantic(spec, lay):
     if spec["diagram_type"] in ("process", "route") and (spec["steps"] or spec["stages"]):
         used_media.add("medium:sequence")
     used_kinds = {"kind:" + e["kind"] for e in ents if e["kind"] != "stage"}
+    used_effects = {"effect:" + c["effect"] for c in spec["connections"] if c.get("effect")}
     if spec["canvas"].get("show_legend"):
-        missing_legend = sorted((used_media | used_kinds) - legend_keys)
+        missing_legend = sorted((used_media | used_kinds | used_effects) - legend_keys)
         if missing_legend:
             out.append(_item("legend_missing_encoding", "error",
                              "encodings used but absent from the legend: %s"
                              % ", ".join(missing_legend)))
-        unused = sorted(k for k in legend_keys if k and k not in used_media | used_kinds)
+        unused = sorted(k for k in legend_keys
+                        if k and k not in used_media | used_kinds | used_effects)
         if unused:
             out.append(_item("legend_unused_entry", "warn",
                              "legend entries with no matching element: %s" % ", ".join(unused)))

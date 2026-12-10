@@ -51,7 +51,29 @@ SHAPES = ("box", "rounded", "tank", "pump", "column", "hx", "valve", "sensor",
           "cylinder", "flask", "furnace", "filter", "centrifuge", "diamond",
           "pill", "document", "none")
 
+# scientific entity kinds reuse an apparatus glyph family but keep their own label
+KIND_ALIAS = {
+    "protein": "unit", "gene": "note", "complex": "unit", "cell": "group",
+    "organelle": "group", "metabolite": "material", "process": "step",
+    "pathway": "group", "reaction": "step", "tissue": "group", "species": "material",
+}
+
+
+def kind_style(kind):
+    return KIND_STYLE.get(kind) or KIND_STYLE.get(KIND_ALIAS.get(kind, ""), KIND_STYLE["unit"])
+
 SIDES = ("left", "right", "top", "bottom")
+
+# effect vocabulary for mechanism-style relations (pathway / regulation figures)
+EFFECTS = {
+    "activate":  ("促进/激活", "arrow"),
+    "inhibit":   ("抑制", "tbar"),
+    "bind":      ("结合", "line"),
+    "modify":    ("修饰", "dashed"),
+    "transport": ("转运", "arrow"),
+    "convert":   ("转化", "arrow"),
+    "unknown":   ("关系未说明", "dotted"),
+}
 
 DEFAULT_CANVAS = {
     "width_px": 1800,
@@ -226,11 +248,10 @@ def normalize(spec, canvas_defaults=None):
             eid = "%s_%d" % (eid, i + 1)
         seen.add(eid)
         kind = as_str(raw.get("kind") or raw.get("type") or "unit").lower()
-        if kind not in KIND_STYLE:
-            kind = "unit"
-        shape = as_str(raw.get("shape") or KIND_STYLE[kind]["shape"]).lower()
+        ks = kind_style(kind)
+        shape = as_str(raw.get("shape") or ks["shape"]).lower()
         if shape not in SHAPES:
-            shape = KIND_STYLE[kind]["shape"]
+            shape = ks["shape"]
         label = as_str(raw.get("label") or raw.get("text") or raw.get("name") or eid)
         params = []
         for p in as_list(raw.get("params") or raw.get("parameters") or raw.get("values")):
@@ -286,6 +307,8 @@ def normalize(spec, canvas_defaults=None):
             "verb": verb,
             "flow": as_str(raw.get("flow") or "forward"),
             "kind": as_str(raw.get("kind") or raw.get("semantic") or "material"),
+            "effect": as_str(raw.get("effect") or raw.get("regulation")
+                             or raw.get("relation_type") or "").lower(),
             "label": as_str(raw.get("label") or ""),
             "condition": as_str(raw.get("condition") or ""),
             "line": as_str(raw.get("line") or ""),
@@ -431,17 +454,31 @@ def _legend(spec):
             "encoding": {"type": "line", "color": medium_style("sequence")["color"],
                          "dash": None},
         }))
+    effects = []
+    for c in spec["connections"]:
+        eff = c.get("effect")
+        if eff and eff not in effects:
+            effects.append(eff)
+    for eff in effects:
+        key = "effect:" + eff
+        if key in explicit:
+            label = as_str(explicit[key].get("label") or EFFECTS.get(eff, (eff,))[0])
+        else:
+            label = EFFECTS.get(eff, (eff,))[0]
+        used.append((key, {"category": key, "label": label,
+                           "encoding": {"type": "marker", "marker": EFFECTS.get(eff, (eff, "arrow"))[1]}}))
     kinds = []
     for e in spec["entities"]:
         if e["kind"] not in kinds and e["kind"] not in ("stage",):
             kinds.append(e["kind"])
     for k in kinds:
         key = "kind:" + k
+        ks = kind_style(k)
         used.append((key, {
             "category": key,
             "label": as_str(explicit.get(key, {}).get("label") or KIND_LABEL.get(k, k)),
-            "encoding": {"type": "shape", "shape": KIND_STYLE[k]["shape"],
-                         "fill": KIND_STYLE[k]["fill"], "stroke": KIND_STYLE[k]["stroke"]},
+            "encoding": {"type": "shape", "shape": ks["shape"],
+                         "fill": ks["fill"], "stroke": ks["stroke"]},
         }))
 
     extra = []
@@ -468,6 +505,9 @@ KIND_LABEL = {
     "material": "物料/储罐", "stream": "物流", "step": "操作步骤",
     "decision": "判断/分支", "terminal": "起止", "stage": "阶段",
     "note": "说明", "sink": "排放/收集", "group": "分组",
+    "protein": "蛋白", "gene": "基因", "complex": "复合物", "cell": "细胞",
+    "organelle": "细胞器", "metabolite": "代谢物", "process": "过程",
+    "pathway": "通路", "reaction": "反应", "tissue": "组织", "species": "物种",
 }
 
 

@@ -68,9 +68,12 @@ missing phases). Read the material and fix the draft:
   scientific one.
 * **Connections** — `source` upstream, `target` downstream; `medium` from the
   material (liquid / gas / steam / water / energy / signal / solid / waste /
-  vacuum); `verb` keeps the material's own word. If the material states no
-  direction, do not invent one: leave the pair out, or draw it with
-  `"medium":"unknown"` and explain it in `unknowns[]`.
+  vacuum); `verb` keeps the material's own word. Regulatory or mechanism-style
+  edges add `effect` (`activate` arrow, `inhibit` T-bar, `bind` dot,
+  `modify` dashed, `transport`, `convert`), which draws the agreed glyph and
+  gains its own legend entry. If the material states no direction, do not
+  invent one: leave the pair out, or draw it with `"medium":"unknown"` and
+  explain it in `unknowns[]`.
 * **Steps** — `order` must be 1..n and match the text, including parallel
   branches (`lane`) and loops (`kind:"loop"`, or a connection whose target has a
   smaller order). A condition on a branch goes in `condition`, never in the

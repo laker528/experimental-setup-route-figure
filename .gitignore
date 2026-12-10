@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+tests/out*/
+tests/edited/
+tests/pdf_case/
+examples/example_work/
+.DS_Store

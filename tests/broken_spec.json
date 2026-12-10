@@ -1,0 +1,23 @@
+{
+  "case_id": "TEST-BROKEN-01",
+  "title": "缺陷用例：未声明端点与错误编号",
+  "diagram_type": "apparatus",
+  "sources": {"S1": {"kind": "case_text", "ref": "说明", "locator": "L1"}},
+  "entities": [
+    {"id": "T1", "label": "储罐 T-1", "shape": "tank", "evidence": ["S1"]},
+    {"id": "P1", "label": "泵 P-1", "shape": "pump", "evidence": ["S9"]}
+  ],
+  "connections": [
+    {"id": "c1", "source": "T1", "target": "R9", "medium": "liquid", "verb": "送入", "evidence": ["S1"]},
+    {"id": "c2", "source": "T1", "target": "P1", "medium": "unknown", "evidence": []}
+  ],
+  "steps": [
+    {"order": 1, "label": "步骤一", "evidence": ["S1"]},
+    {"order": 3, "label": "步骤三", "evidence": ["S1"]}
+  ],
+  "stages": [
+    {"id": "P1", "order": 1, "label": "阶段一", "goal": "目标", "methods": ["方法"], "outputs": ["输出"], "evidence": ["S1"]},
+    {"id": "P2", "order": 2, "label": "阶段二", "goal": "目标", "depends_on": ["P3"], "evidence": ["S1"]}
+  ],
+  "legend": [{"category": "medium:steam", "label": "蒸汽"}]
+}

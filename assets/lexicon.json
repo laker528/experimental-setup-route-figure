@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "note": "Vocabulary used by init-spec (draft extraction) and documented in references/EXTRACTION.md. Extend deliberately: a verb added here changes what the draft connects.",
+  "media": {
+    "liquid": ["泵入", "泵送", "送入", "进料", "加料", "注入", "滴加", "采出", "流出", "冷凝后流入", "转入", "输送"],
+    "gas": ["通入", "载气", "吹扫", "进气", "通气", "尾气"],
+    "steam": ["蒸汽", "汽化"],
+    "water": ["冷却水", "循环水"],
+    "energy": ["加热", "冷却", "换热", "供热", "保温"],
+    "signal": ["控制", "信号", "反馈", "联锁", "监测"],
+    "solid": ["卸料", "出料", "固体", "粉末", "装填"],
+    "waste": ["排放", "放空", "废液", "残液"],
+    "vacuum": ["抽真空", "真空"]
+  },
+  "units": {
+    "tank": ["反应釜", "储罐", "缓冲罐", "储液罐", "分离器", "萃取器", "槽"],
+    "column": ["反应器", "固定床", "吸收塔", "精馏塔", "层析柱", "色谱柱", "塔"],
+    "pump": ["泵"],
+    "hx": ["冷凝器", "换热器", "预热器"],
+    "valve": ["阀门", "阀"],
+    "sensor": ["热电偶", "压力表", "流量计", "传感器"],
+    "cylinder": ["气瓶", "钢瓶"],
+    "flask": ["收集瓶", "烧瓶", "吸收瓶"],
+    "filter": ["过滤器"],
+    "centrifuge": ["离心机"],
+    "furnace": ["马弗炉", "烘箱", "加热炉"]
+  },
+  "stage_markers": ["阶段", "Phase", "研究内容", "任务", "WP", "里程碑"],
+  "step_markers": ["步骤", "Step", "第", "（1）", "(1)", "1."]
+}

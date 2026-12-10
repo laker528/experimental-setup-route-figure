@@ -1,0 +1,42 @@
+{
+  "case_id": "TEST-APPARATUS-01",
+  "title": "固定床加氢反应装置流程示意图",
+  "subtitle": "示例输入（非正式案例）｜依据 case 中的装置清单与方法段落重绘",
+  "diagram_type": "apparatus",
+  "canvas": {"width_px": 1800, "dpi": 300, "margin": 56},
+  "sources": {
+    "S1": {"kind": "case_text", "ref": "装置清单", "locator": "case.json: units[0-6]"},
+    "S2": {"kind": "case_text", "ref": "方法段落 1", "locator": "task.md L12"},
+    "S3": {"kind": "case_text", "ref": "方法段落 2", "locator": "task.md L13-L15"}
+  },
+  "entities": [
+    {"id": "T1", "label": "原料储罐 T-1", "kind": "unit", "shape": "tank",
+     "params": [{"name": "体积", "value": "5", "unit": "L"}], "evidence": ["S1"]},
+    {"id": "P1", "label": "进料泵 P-1", "kind": "unit", "shape": "pump",
+     "params": [{"name": "流量", "value": "2.0", "unit": "mL/min"}], "evidence": ["S1", "S2"]},
+    {"id": "HX1", "label": "预热器 E-1", "kind": "unit", "shape": "hx",
+     "params": [{"name": "出口温度", "value": "180", "unit": "°C"}], "evidence": ["S2"]},
+    {"id": "R1", "label": "固定床反应器 R-1", "kind": "unit", "shape": "column",
+     "params": [{"name": "温度", "value": "320", "unit": "°C"}, {"name": "压力", "value": "3.0", "unit": "MPa"}],
+     "evidence": ["S2"]},
+    {"id": "C1", "label": "冷凝器 E-2", "kind": "unit", "shape": "hx",
+     "params": [{"name": "出口温度", "value": "25", "unit": "°C"}], "evidence": ["S3"]},
+    {"id": "V1", "label": "气液分离器 V-1", "kind": "unit", "shape": "tank", "evidence": ["S3"]},
+    {"id": "W1", "label": "尾气吸收", "kind": "sink", "shape": "cylinder", "evidence": ["S3"]},
+    {"id": "F1", "label": "产品收集", "kind": "sink", "shape": "flask", "evidence": ["S3"]}
+  ],
+  "connections": [
+    {"id": "c1", "source": "T1", "target": "P1", "medium": "liquid", "verb": "进料", "evidence": ["S2"]},
+    {"id": "c2", "source": "P1", "target": "HX1", "medium": "liquid", "verb": "泵入", "label": "2.0 mL/min", "evidence": ["S2"]},
+    {"id": "c3", "source": "HX1", "target": "R1", "medium": "liquid", "verb": "送入", "label": "180 °C", "evidence": ["S2"]},
+    {"id": "c4", "source": "R1", "target": "C1", "medium": "gas", "verb": "采出", "evidence": ["S3"]},
+    {"id": "c5", "source": "C1", "target": "V1", "medium": "liquid", "verb": "冷凝后流入", "label": "25 °C", "evidence": ["S3"]},
+    {"id": "c6", "source": "V1", "target": "F1", "medium": "liquid", "verb": "收集", "evidence": ["S3"]},
+    {"id": "c7", "source": "V1", "target": "W1", "medium": "waste", "verb": "排放", "label": "尾气", "evidence": ["S3"]}
+  ],
+  "legend": [
+    {"category": "medium:gas", "label": "气相产物"},
+    {"category": "medium:waste", "label": "尾气/排放"}
+  ],
+  "unknowns": []
+}

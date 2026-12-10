@@ -1,0 +1,94 @@
+{
+  "svg": {
+    "path": "examples\\EXAMPLE_OUT\\figure.svg",
+    "bytes": 25095,
+    "sha256": "513d0aeb945a46e863a7af0949e12792e26b77521552693908d4b85e5d835beb",
+    "primitives": 96,
+    "layers": {
+      "background": 1,
+      "nodes": 40,
+      "labels": 25,
+      "pipes": 7,
+      "arrowheads": 7,
+      "title": 2,
+      "legend": 14
+    },
+    "with_evidence": 81,
+    "text_primitives": 28
+  },
+  "pdf": {
+    "path": "examples\\EXAMPLE_OUT\\figure.pdf",
+    "backend": "cairosvg",
+    "attempts": [
+      {
+        "backend": "cairosvg",
+        "ok": true
+      }
+    ],
+    "page_mm_requested": 152.4,
+    "dpi": 300.0,
+    "page_mm": [
+      152.4,
+      79.2
+    ],
+    "embedded_fonts": [
+      "UDSWBX+MicrosoftYaHei-Bold",
+      "BFZDWE+MicrosoftYaHei-Bold",
+      "JDNFCI+MicrosoftYaHei",
+      "FBIURM+MicrosoftYaHei"
+    ],
+    "font_files": 4,
+    "text_layer": true,
+    "text_chars": 284,
+    "fonts": [
+      {
+        "ext": "ttf",
+        "basefont": "UDSWBX+MicrosoftYaHei-Bold",
+        "embedded": true
+      },
+      {
+        "ext": "ttf",
+        "basefont": "BFZDWE+MicrosoftYaHei-Bold",
+        "embedded": true
+      },
+      {
+        "ext": "ttf",
+        "basefont": "JDNFCI+MicrosoftYaHei",
+        "embedded": true
+      },
+      {
+        "ext": "ttf",
+        "basefont": "FBIURM+MicrosoftYaHei",
+        "embedded": true
+      }
+    ],
+    "page_pt": [
+      432.0,
+      224.6
+    ],
+    "text_sample": "原料罐T-101\n体积: 5 L\n进料泵P-101\n流量: 2.0 mL/min\n预热器E-101\n出口温度: 180 °C\n固定床反应器R-101\n温度: 320 °C\n压力: 3.0 MPa\n装填量: 2.0 g\n冷凝器E-102\n出口",
+    "bytes": 58558,
+    "sha256": "02684c25d1c8ee0df64c39024c30a601d11b113a8c5c59df05ff502c9aa5a210",
+    "roundtrip": {
+      "checked": 20,
+      "hit": 20,
+      "ratio": 1.0
+    }
+  },
+  "png": {
+    "path": "examples\\EXAMPLE_OUT\\figure.png",
+    "backend": "cairosvg",
+    "attempts": [
+      {
+        "backend": "cairosvg",
+        "ok": true
+      }
+    ],
+    "pixel": [
+      1800,
+      936
+    ],
+    "dpi": 300.0,
+    "bytes": 93588
+  }
+}

@@ -1,0 +1,31 @@
+element_id,type,label,kind,sources,locators
+ent-T101,entity,原料罐 T-101,unit,"S1,S2",case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]
+prm-T101-1,parameter,体积: 5 L,value,S2,case.json units[] units[0-6]
+ent-P101,entity,进料泵 P-101,unit,"S1,S2",case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]
+prm-P101-1,parameter,流量: 2.0 mL/min,value,S2,case.json units[] units[0-6]
+ent-E101,entity,预热器 E-101,unit,S1,case.json apparatus_note material.apparatus_note
+prm-E101-1,parameter,出口温度: 180 °C,value,S1,case.json apparatus_note material.apparatus_note
+ent-R101,entity,固定床反应器 R-101,unit,"S1,S2",case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]
+prm-R101-1,parameter,温度: 320 °C,value,S1,case.json apparatus_note material.apparatus_note
+prm-R101-2,parameter,压力: 3.0 MPa,value,S1,case.json apparatus_note material.apparatus_note
+prm-R101-3,parameter,装填量: 2.0 g,value,"S1,S2",case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]
+ent-E102,entity,冷凝器 E-102,unit,S1,case.json apparatus_note material.apparatus_note
+prm-E102-1,parameter,出口温度: 25 °C,value,S1,case.json apparatus_note material.apparatus_note
+ent-V101,entity,气液分离器 V-101,unit,"S1,S2",case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]
+ent-V102,entity,尾气吸收瓶 V-102,sink,"S1,S2",case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]
+ent-PRD,entity,液相产品,sink,S1,case.json apparatus_note material.apparatus_note
+rel-c1,connection,T101 -> P101 (泵入),liquid,S1,case.json apparatus_note material.apparatus_note
+rel-c2,connection,P101 -> E101 (送入),liquid,"S1,S2",case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]
+rel-c3,connection,E101 -> R101 (进入),liquid,S1,case.json apparatus_note material.apparatus_note
+rel-c4,connection,R101 -> E102 (采出),gas,S1,case.json apparatus_note material.apparatus_note
+rel-c5,connection,E102 -> V101 (流入),liquid,S1,case.json apparatus_note material.apparatus_note
+rel-c6,connection,V101 -> PRD (收集),liquid,S1,case.json apparatus_note material.apparatus_note
+rel-c7,connection,V101 -> V102 (吸收后排放),waste,S1,case.json apparatus_note material.apparatus_note
+step-st1,step,1. 称取硝酸镍 5.0 g 溶于 50 mL 去离子水,process,S3,case.json procedure_note material.procedure_note
+step-st2,step,2. 加入 γ-Al2O3 载体 20 g，室温搅拌 2 h,process,S3,case.json procedure_note material.procedure_note
+step-st3,step,3. 110 °C 干燥 12 h,process,S3,case.json procedure_note material.procedure_note
+step-st4,step,4. 500 °C 焙烧 4 h,process,S3,case.json procedure_note material.procedure_note
+step-st5,step,5. 压片、筛分至 40–60 目,process,S3,case.json procedure_note material.procedure_note
+step-st6,step,6. 装填 2.0 g 于 R-101,process,S3,case.json procedure_note material.procedure_note
+step-st7,step,7. 300 °C 氢气还原 2 h,process,S3,case.json procedure_note material.procedure_note
+step-st8,step,8. 切换原料气评价 24 h,process,S3,case.json procedure_note material.procedure_note

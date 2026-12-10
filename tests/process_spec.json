@@ -1,0 +1,31 @@
+{
+  "case_id": "TEST-PROCESS-01",
+  "title": "催化剂制备与评价工艺流程",
+  "subtitle": "示例输入（非正式案例）｜步骤编号与正文逐条对应",
+  "diagram_type": "process",
+  "canvas": {"width_px": 1400, "dpi": 300},
+  "sources": {
+    "S1": {"kind": "case_text", "ref": "实验步骤", "locator": "task.md L8-L20"},
+    "S2": {"kind": "case_text", "ref": "循环条件", "locator": "task.md L21"}
+  },
+  "steps": [
+    {"id": "st1", "order": 1, "label": "称取硝酸镍 5.0 g 溶于 50 mL 去离子水", "kind": "terminal", "evidence": ["S1"]},
+    {"id": "st2", "order": 2, "label": "加入 γ-Al2O3 载体 20 g，室温搅拌 2 h", "evidence": ["S1"]},
+    {"id": "st3", "order": 3, "label": "110 °C 干燥 12 h", "params": ["110 °C", "12 h"], "evidence": ["S1"]},
+    {"id": "st4", "order": 4, "label": "500 °C 焙烧 4 h（空气 100 mL/min）", "params": ["500 °C", "4 h"], "evidence": ["S1"]},
+    {"id": "st5", "order": 5, "label": "压片、破碎、筛分至 40–60 目", "evidence": ["S1"]},
+    {"id": "st6", "order": 6, "label": "装填 2.0 g 催化剂于固定床反应器", "evidence": ["S1"]},
+    {"id": "st7", "order": 7, "label": "300 °C 氢气还原 2 h", "params": ["300 °C", "H2"], "evidence": ["S1"]},
+    {"id": "st8", "order": 8, "label": "切换原料气，评价转化率与选择性", "evidence": ["S1"]},
+    {"id": "st9", "order": 9, "label": "转化率下降 >10%？", "kind": "decision", "evidence": ["S2"]},
+    {"id": "st10", "order": 10, "label": "再生：450 °C 空气烧碳 3 h", "kind": "loop", "params": ["450 °C"], "evidence": ["S2"]},
+    {"id": "st11", "order": 11, "label": "结束评价，回收样品", "kind": "terminal", "evidence": ["S1"]}
+  ],
+  "connections": [
+    {"id": "loop1", "source": "st9", "target": "st10", "medium": "solid", "verb": "是", "label": "是", "flow": "forward", "evidence": ["S2"]},
+    {"id": "loop2", "source": "st10", "target": "st7", "medium": "solid", "verb": "返回还原段", "label": "回流", "flow": "backward", "evidence": ["S2"]}
+  ],
+  "unknowns": [
+    {"id": "u1", "text": "再生后是否重新还原", "reason": "材料只写“再生后返回评价”，未说明还原步骤是否重复"}
+  ]
+}

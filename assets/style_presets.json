@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "note": "Presets are documentation-grade: copy the relevant values into spec.style / spec.canvas. They are not applied automatically.",
+  "presets": {
+    "journal": {
+      "canvas": {"width_px": 2008, "dpi": 300, "label_size": 12, "param_size": 10,
+                 "legend_size": 11, "title_size": 22, "margin": 48},
+      "style": {"palette": "journal", "line_width": 1.6, "arrow_size": 10,
+                "rounded": 6, "grid": false}
+    },
+    "notebook": {
+      "canvas": {"width_px": 1800, "dpi": 300, "label_size": 13, "param_size": 11,
+                 "legend_size": 12, "title_size": 26, "margin": 56},
+      "style": {"palette": "notebook", "line_width": 2.0, "arrow_size": 11,
+                "rounded": 8, "grid": true}
+    },
+    "presentation": {
+      "canvas": {"width_px": 2400, "dpi": 200, "label_size": 18, "param_size": 14,
+                 "legend_size": 15, "title_size": 34, "margin": 72},
+      "style": {"palette": "presentation", "line_width": 2.6, "arrow_size": 15,
+                "rounded": 12, "grid": false}
+    }
+  },
+  "palettes": {
+    "journal": {"liquid": "#1f6fb4", "gas": "#0f8b8d", "steam": "#7a5195",
+                "water": "#2aa6c9", "energy": "#e07b00", "signal": "#6b4fa0",
+                "solid": "#8a6d3b", "waste": "#8c8c8c", "vacuum": "#5c5c5c"},
+    "notebook": {"liquid": "#2b6cb0", "gas": "#0d9488", "steam": "#7c3aed",
+                 "water": "#0ea5e9", "energy": "#ea580c", "signal": "#8b5cf6",
+                 "solid": "#92400e", "waste": "#6b7280", "vacuum": "#4b5563"},
+    "presentation": {"liquid": "#1d4ed8", "gas": "#0f766e", "steam": "#6d28d9",
+                     "water": "#0891b2", "energy": "#c2410c", "signal": "#7e22ce",
+                     "solid": "#a16207", "waste": "#525252", "vacuum": "#404040"}
+  }
+}

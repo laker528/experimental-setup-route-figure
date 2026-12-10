@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "counts": {
+    "error": 0,
+    "warn": 0,
+    "pass": 8,
+    "info": 0
+  },
+  "items": [
+    {
+      "id": "svg_live_text",
+      "severity": "pass",
+      "message": "28 live text elements (editable, not outlined)",
+      "detail": {}
+    },
+    {
+      "id": "svg_layers",
+      "severity": "pass",
+      "message": "layers: arrowheads, background, labels, legend, nodes, pipes, title",
+      "detail": {}
+    },
+    {
+      "id": "svg_provenance",
+      "severity": "pass",
+      "message": "59 elements carry data-src evidence ids",
+      "detail": {}
+    },
+    {
+      "id": "glyph_coverage",
+      "severity": "pass",
+      "message": "all 105 characters are present in Microsoft YaHei",
+      "detail": {}
+    },
+    {
+      "id": "pdf_page_size",
+      "severity": "pass",
+      "message": "page 152.4 x 79.2 mm",
+      "detail": {}
+    },
+    {
+      "id": "pdf_embedded_font",
+      "severity": "pass",
+      "message": "4 embedded font file(s): UDSWBX+MicrosoftYaHei-Bold, BFZDWE+MicrosoftYaHei-Bold, JDNFCI+MicrosoftYaHei, FBIURM+MicrosoftYaHei",
+      "detail": {}
+    },
+    {
+      "id": "pdf_text_layer",
+      "severity": "pass",
+      "message": "284 characters extractable",
+      "detail": {}
+    },
+    {
+      "id": "png_size",
+      "severity": "pass",
+      "message": "1800x936 px at 300.0 dpi",
+      "detail": {}
+    }
+  ],
+  "generated_by": "diagramlib.checks v1"
+}

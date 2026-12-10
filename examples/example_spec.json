@@ -1,0 +1,55 @@
+{
+  "case_id": "EXAMPLE-APPARATUS-0001",
+  "title": "固定床催化剂评价装置流程示意图",
+  "subtitle": "示例（非正式案例）：单元与流向均取自 case.json 的 apparatus_note",
+  "diagram_type": "apparatus",
+  "canvas": {"width_px": 1800, "dpi": 300},
+  "sources": {
+    "S1": {"kind": "case_text", "ref": "case.json apparatus_note", "locator": "material.apparatus_note"},
+    "S2": {"kind": "case_text", "ref": "case.json units[]", "locator": "units[0-6]"},
+    "S3": {"kind": "case_text", "ref": "case.json procedure_note", "locator": "material.procedure_note"}
+  },
+  "entities": [
+    {"id": "T101", "label": "原料罐 T-101", "kind": "unit", "shape": "tank",
+     "params": [{"name": "体积", "value": "5", "unit": "L", "evidence": ["S2"]}], "evidence": ["S1", "S2"]},
+    {"id": "P101", "label": "进料泵 P-101", "kind": "unit", "shape": "pump",
+     "params": [{"name": "流量", "value": "2.0", "unit": "mL/min", "evidence": ["S2"]}], "evidence": ["S1", "S2"]},
+    {"id": "E101", "label": "预热器 E-101", "kind": "unit", "shape": "hx",
+     "params": [{"name": "出口温度", "value": "180", "unit": "°C", "evidence": ["S1"]}], "evidence": ["S1"]},
+    {"id": "R101", "label": "固定床反应器 R-101", "kind": "unit", "shape": "column",
+     "params": [{"name": "温度", "value": "320", "unit": "°C", "evidence": ["S1"]},
+                {"name": "压力", "value": "3.0", "unit": "MPa", "evidence": ["S1"]},
+                {"name": "装填量", "value": "2.0", "unit": "g", "evidence": ["S1", "S2"]}],
+     "evidence": ["S1", "S2"]},
+    {"id": "E102", "label": "冷凝器 E-102", "kind": "unit", "shape": "hx",
+     "params": [{"name": "出口温度", "value": "25", "unit": "°C", "evidence": ["S1"]}], "evidence": ["S1"]},
+    {"id": "V101", "label": "气液分离器 V-101", "kind": "unit", "shape": "tank", "evidence": ["S1", "S2"]},
+    {"id": "V102", "label": "尾气吸收瓶 V-102", "kind": "sink", "shape": "flask", "evidence": ["S1", "S2"]},
+    {"id": "PRD", "label": "液相产品", "kind": "sink", "shape": "cylinder", "evidence": ["S1"]}
+  ],
+  "connections": [
+    {"id": "c1", "source": "T101", "target": "P101", "medium": "liquid", "verb": "泵入", "evidence": ["S1"]},
+    {"id": "c2", "source": "P101", "target": "E101", "medium": "liquid", "verb": "送入", "label": "2.0 mL/min", "evidence": ["S1", "S2"]},
+    {"id": "c3", "source": "E101", "target": "R101", "medium": "liquid", "verb": "进入", "label": "180 °C", "evidence": ["S1"]},
+    {"id": "c4", "source": "R101", "target": "E102", "medium": "gas", "verb": "采出", "label": "320 °C", "evidence": ["S1"]},
+    {"id": "c5", "source": "E102", "target": "V101", "medium": "liquid", "verb": "流入", "label": "25 °C", "evidence": ["S1"]},
+    {"id": "c6", "source": "V101", "target": "PRD", "medium": "liquid", "verb": "收集", "evidence": ["S1"]},
+    {"id": "c7", "source": "V101", "target": "V102", "medium": "waste", "verb": "吸收后排放", "label": "尾气", "evidence": ["S1"]}
+  ],
+  "steps": [
+    {"order": 1, "label": "称取硝酸镍 5.0 g 溶于 50 mL 去离子水", "evidence": ["S3"]},
+    {"order": 2, "label": "加入 γ-Al2O3 载体 20 g，室温搅拌 2 h", "evidence": ["S3"]},
+    {"order": 3, "label": "110 °C 干燥 12 h", "evidence": ["S3"]},
+    {"order": 4, "label": "500 °C 焙烧 4 h", "evidence": ["S3"]},
+    {"order": 5, "label": "压片、筛分至 40–60 目", "evidence": ["S3"]},
+    {"order": 6, "label": "装填 2.0 g 于 R-101", "entity": "R101", "evidence": ["S3"]},
+    {"order": 7, "label": "300 °C 氢气还原 2 h", "entity": "R101", "evidence": ["S3"]},
+    {"order": 8, "label": "切换原料气评价 24 h", "entity": "R101", "evidence": ["S3"]}
+  ],
+  "stages": [],
+  "legend": [],
+  "unknowns": [
+    {"id": "u1", "text": "尾气吸收液组成未说明", "reason": "apparatus_note 只写“碱液吸收”，未给出浓度与用量"},
+    {"id": "u2", "text": "R-101 床层压降未给出", "reason": "材料未提供压降数据，图中不予标注"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "case_id": "TEST-ROUTE-01",
+  "title": "吸附法捕集 CO2 的技术路线",
+  "subtitle": "示例输入（非正式案例）｜三阶段推进关系与里程碑",
+  "diagram_type": "route",
+  "canvas": {"width_px": 1800, "dpi": 300},
+  "sources": {
+    "S1": {"kind": "case_text", "ref": "研究内容", "locator": "case.json: tasks[0]"},
+    "S2": {"kind": "case_text", "ref": "研究内容", "locator": "case.json: tasks[1]"},
+    "S3": {"kind": "case_text", "ref": "研究内容", "locator": "case.json: tasks[2]"}
+  },
+  "stages": [
+    {"id": "P1", "order": 1, "label": "阶段一：材料筛选",
+     "goal": "确定在 40–60 °C、10% CO2 条件下吸附容量最高的胺改性介孔材料",
+     "methods": ["等体积浸渍制备 4 种负载量样品", "TGA 与 breakthrough 测试"],
+     "inputs": ["载体", "胺源"], "outputs": ["候选材料 2 种"],
+     "milestone": "M1 容量 ≥ 2.0 mmol/g", "evidence": ["S1"]},
+    {"id": "P2", "order": 2, "label": "阶段二：循环稳定性",
+     "goal": "验证 100 次吸附–脱附循环后的容量保持率",
+     "methods": ["固定床循环测试", "在线质谱监测"],
+     "inputs": ["候选材料"], "outputs": ["衰减曲线"], "depends_on": ["P1"],
+     "milestone": "M2 保持率 ≥ 90%", "evidence": ["S2"]},
+    {"id": "P3", "order": 3, "label": "阶段三：工艺放大",
+     "goal": "在 1 kg 级装置上复现实验室指标",
+     "methods": ["放大制备", "能耗核算"],
+     "inputs": ["最优材料", "工艺参数"], "outputs": ["放大样机数据"], "depends_on": ["P2"],
+     "milestone": "M3 能耗 ≤ 2.5 GJ/t", "evidence": ["S3"]}
+  ],
+  "unknowns": [
+    {"id": "u1", "text": "阶段三是否包含烟气杂质（SO2/NOx）影响", "reason": "材料未提及杂质老化实验"}
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "rows": [
+    {
+      "element_id": "ent-T101",
+      "type": "entity",
+      "label": "原料罐 T-101",
+      "kind": "unit",
+      "sources": "S1,S2",
+      "locators": "case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]"
+    },
+    {
+      "element_id": "prm-T101-1",
+      "type": "parameter",
+      "label": "体积: 5 L",
+      "kind": "value",
+      "sources": "S2",
+      "locators": "case.json units[] units[0-6]"
+    },
+    {
+      "element_id": "ent-P101",
+      "type": "entity",
+      "label": "进料泵 P-101",
+      "kind": "unit",
+      "sources": "S1,S2",
+      "locators": "case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]"
+    },
+    {
+      "element_id": "prm-P101-1",
+      "type": "parameter",
+      "label": "流量: 2.0 mL/min",
+      "kind": "value",
+      "sources": "S2",
+      "locators": "case.json units[] units[0-6]"
+    },
+    {
+      "element_id": "ent-E101",
+      "type": "entity",
+      "label": "预热器 E-101",
+      "kind": "unit",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "prm-E101-1",
+      "type": "parameter",
+      "label": "出口温度: 180 °C",
+      "kind": "value",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "ent-R101",
+      "type": "entity",
+      "label": "固定床反应器 R-101",
+      "kind": "unit",
+      "sources": "S1,S2",
+      "locators": "case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]"
+    },
+    {
+      "element_id": "prm-R101-1",
+      "type": "parameter",
+      "label": "温度: 320 °C",
+      "kind": "value",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "prm-R101-2",
+      "type": "parameter",
+      "label": "压力: 3.0 MPa",
+      "kind": "value",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "prm-R101-3",
+      "type": "parameter",
+      "label": "装填量: 2.0 g",
+      "kind": "value",
+      "sources": "S1,S2",
+      "locators": "case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]"
+    },
+    {
+      "element_id": "ent-E102",
+      "type": "entity",
+      "label": "冷凝器 E-102",
+      "kind": "unit",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "prm-E102-1",
+      "type": "parameter",
+      "label": "出口温度: 25 °C",
+      "kind": "value",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "ent-V101",
+      "type": "entity",
+      "label": "气液分离器 V-101",
+      "kind": "unit",
+      "sources": "S1,S2",
+      "locators": "case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]"
+    },
+    {
+      "element_id": "ent-V102",
+      "type": "entity",
+      "label": "尾气吸收瓶 V-102",
+      "kind": "sink",
+      "sources": "S1,S2",
+      "locators": "case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]"
+    },
+    {
+      "element_id": "ent-PRD",
+      "type": "entity",
+      "label": "液相产品",
+      "kind": "sink",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "rel-c1",
+      "type": "connection",
+      "label": "T101 -> P101 (泵入)",
+      "kind": "liquid",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "rel-c2",
+      "type": "connection",
+      "label": "P101 -> E101 (送入)",
+      "kind": "liquid",
+      "sources": "S1,S2",
+      "locators": "case.json apparatus_note material.apparatus_note; case.json units[] units[0-6]"
+    },
+    {
+      "element_id": "rel-c3",
+      "type": "connection",
+      "label": "E101 -> R101 (进入)",
+      "kind": "liquid",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "rel-c4",
+      "type": "connection",
+      "label": "R101 -> E102 (采出)",
+      "kind": "gas",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "rel-c5",
+      "type": "connection",
+      "label": "E102 -> V101 (流入)",
+      "kind": "liquid",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "rel-c6",
+      "type": "connection",
+      "label": "V101 -> PRD (收集)",
+      "kind": "liquid",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "rel-c7",
+      "type": "connection",
+      "label": "V101 -> V102 (吸收后排放)",
+      "kind": "waste",
+      "sources": "S1",
+      "locators": "case.json apparatus_note material.apparatus_note"
+    },
+    {
+      "element_id": "step-st1",
+      "type": "step",
+      "label": "1. 称取硝酸镍 5.0 g 溶于 50 mL 去离子水",
+      "kind": "process",
+      "sources": "S3",
+      "locators": "case.json procedure_note material.procedure_note"
+    },
+    {
+      "element_id": "step-st2",
+      "type": "step",
+      "label": "2. 加入 γ-Al2O3 载体 20 g，室温搅拌 2 h",
+      "kind": "process",
+      "sources": "S3",
+      "locators": "case.json procedure_note material.procedure_note"
+    },
+    {
+      "element_id": "step-st3",
+      "type": "step",
+      "label": "3. 110 °C 干燥 12 h",
+      "kind": "process",
+      "sources": "S3",
+      "locators": "case.json procedure_note material.procedure_note"
+    },
+    {
+      "element_id": "step-st4",
+      "type": "step",
+      "label": "4. 500 °C 焙烧 4 h",
+      "kind": "process",
+      "sources": "S3",
+      "locators": "case.json procedure_note material.procedure_note"
+    },
+    {
+      "element_id": "step-st5",
+      "type": "step",
+      "label": "5. 压片、筛分至 40–60 目",
+      "kind": "process",
+      "sources": "S3",
+      "locators": "case.json procedure_note material.procedure_note"
+    },
+    {
+      "element_id": "step-st6",
+      "type": "step",
+      "label": "6. 装填 2.0 g 于 R-101",
+      "kind": "process",
+      "sources": "S3",
+      "locators": "case.json procedure_note material.procedure_note"
+    },
+    {
+      "element_id": "step-st7",
+      "type": "step",
+      "label": "7. 300 °C 氢气还原 2 h",
+      "kind": "process",
+      "sources": "S3",
+      "locators": "case.json procedure_note material.procedure_note"
+    },
+    {
+      "element_id": "step-st8",
+      "type": "step",
+      "label": "8. 切换原料气评价 24 h",
+      "kind": "process",
+      "sources": "S3",
+      "locators": "case.json procedure_note material.procedure_note"
+    }
+  ],
+  "sources": {
+    "S1": {
+      "kind": "case_text",
+      "ref": "case.json apparatus_note",
+      "locator": "material.apparatus_note"
+    },
+    "S2": {
+      "kind": "case_text",
+      "ref": "case.json units[]",
+      "locator": "units[0-6]"
+    },
+    "S3": {
+      "kind": "case_text",
+      "ref": "case.json procedure_note",
+      "locator": "material.procedure_note"
+    }
+  }
+}

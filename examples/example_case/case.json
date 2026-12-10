@@ -1,0 +1,41 @@
+{
+  "case_id": "EXAMPLE-APPARATUS-0001",
+  "title": "固定床催化剂评价装置与技术路线（示例）",
+  "task": "依据装置清单、操作步骤与研究阶段，绘制装置流程示意图，并给出技术路线图；同时交付可编辑源文件与导出件。",
+  "material": {
+    "apparatus_note": "装置由原料罐 T-101、进料泵 P-101、预热器 E-101、固定床反应器 R-101、冷凝器 E-102、气液分离器 V-101 与尾气吸收瓶 V-102 组成。原料经 P-101 泵入 E-101 预热至 180 °C 后进入 R-101，反应器床层装填 2.0 g 催化剂，操作温度 320 °C、压力 3.0 MPa。反应产物经 E-102 冷凝至 25 °C 后进入 V-101，液相产品收集于产品瓶，尾气经 V-102 碱液吸收后排放。",
+    "procedure_note": "1. 称取硝酸镍 5.0 g 溶于 50 mL 去离子水。2. 加入 γ-Al2O3 载体 20 g，室温搅拌 2 h。3. 110 °C 干燥 12 h。4. 500 °C 焙烧 4 h。5. 压片筛分至 40–60 目。6. 装填 2.0 g 于 R-101。7. 300 °C 氢气还原 2 h。8. 切换原料气评价 24 h。",
+    "route_note": "阶段一 材料制备：完成浸渍、干燥与焙烧，里程碑为比表面积 ≥ 200 m2/g。阶段二 性能评价：完成活性与稳定性测试，里程碑为转化率 ≥ 85%。阶段三 工艺放大：完成 1 kg 级放大与能耗核算，里程碑为能耗 ≤ 2.5 GJ/t。"
+  },
+  "units": [
+    {"code": "T-101", "name": "原料罐", "volume_L": 5},
+    {"code": "P-101", "name": "进料泵", "flow_mL_min": 2.0},
+    {"code": "E-101", "name": "预热器", "outlet_C": 180},
+    {"code": "R-101", "name": "固定床反应器", "temp_C": 320, "pressure_MPa": 3.0, "catalyst_g": 2.0},
+    {"code": "E-102", "name": "冷凝器", "outlet_C": 25},
+    {"code": "V-101", "name": "气液分离器"},
+    {"code": "V-102", "name": "尾气吸收瓶"}
+  ],
+  "steps": [
+    "称取硝酸镍 5.0 g 溶于 50 mL 去离子水",
+    "加入 γ-Al2O3 载体 20 g，室温搅拌 2 h",
+    "110 °C 干燥 12 h",
+    "500 °C 焙烧 4 h",
+    "压片、筛分至 40–60 目",
+    "装填 2.0 g 于 R-101",
+    "300 °C 氢气还原 2 h",
+    "切换原料气评价 24 h"
+  ],
+  "phases": [
+    {"label": "阶段一 材料制备", "goal": "完成浸渍、干燥与焙烧", "milestone": "比表面积 ≥ 200 m2/g"},
+    {"label": "阶段二 性能评价", "goal": "完成活性与稳定性测试", "milestone": "转化率 ≥ 85%"},
+    {"label": "阶段三 工艺放大", "goal": "完成 1 kg 级放大与能耗核算", "milestone": "能耗 ≤ 2.5 GJ/t"}
+  ],
+  "output_contract": {
+    "editable_source": "layered SVG that can be opened and edited",
+    "pdf": "vector PDF with embedded fonts",
+    "png": "300 dpi preview",
+    "result_json": "structured result with provenance and checks"
+  },
+  "note": "This is an EXAMPLE case shipped with the skill. It is not one of the official cases."
+}
